@@ -1,13 +1,13 @@
 # Release OCI layers for awesome-os/distro (data-only, SHA-256 pinned)
-# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-tb68da714.c7dc4838.d8bbe14c.0
-abi=b68da714
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-t349d4a92.c7dc4838.d8bbe14c.0
+abi=349d4a92
 signature=c7dc4838
 impl=d8bbe14c
-version=0.0.0-tb68da714.c7dc4838.d8bbe14c.0
-release=https://github.com/awesome-os/distro/releases/download/v0.0.0-tb68da714.c7dc4838.d8bbe14c.0
-source_commit=915e199f3742571c6558f4f18acc9c946502c297
-iso_x86_64=8988220ab69b4ab218d64966502ef619667ad7496bbfb7922a22b4cc7100d026
-win32_x86_64=564003ac428d8f893331dd475b0cdb532987781697108bef2afdcd0b56f302de
-linux_x86_64=564003ac428d8f893331dd475b0cdb532987781697108bef2afdcd0b56f302de
-linux_aarch64=564003ac428d8f893331dd475b0cdb532987781697108bef2afdcd0b56f302de
-darwin_arm64=564003ac428d8f893331dd475b0cdb532987781697108bef2afdcd0b56f302de
+version=0.0.0-t349d4a92.c7dc4838.d8bbe14c.0
+release=https://github.com/awesome-os/distro/releases/download/v0.0.0-t349d4a92.c7dc4838.d8bbe14c.0
+source_commit=c6a17daa3902c18d9770f418d9da0318049c9d9f
+iso_x86_64=5d5712478587d309bf88fac5a71391ab11e5d60ef7cfee89a372636ef8512936
+win32_x86_64=66af1af20a901482c1e239c52bcae1e9419629fe798650892e95ca86a77d1b26
+linux_x86_64=66af1af20a901482c1e239c52bcae1e9419629fe798650892e95ca86a77d1b26
+linux_aarch64=66af1af20a901482c1e239c52bcae1e9419629fe798650892e95ca86a77d1b26
+darwin_arm64=66af1af20a901482c1e239c52bcae1e9419629fe798650892e95ca86a77d1b26

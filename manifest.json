@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.awesome-os.distro",
   "name": "Awesome-OS Distribution & Live ISO",
-  "version": "0.0.0-tb68da714.c7dc4838.d8bbe14c.0",
+  "version": "0.0.0-t349d4a92.c7dc4838.d8bbe14c.0",
   "license": "Apache-2.0",
   "author": "awesome-os",
   "description": "Bootable, installable Linux-kernel Awesome-OS distribution assembling OCI-CAS capabilities, UEFI BOOTX64.EFI, Arch mainline vmlinuz, initramfs, and cap.system.installer.",
@@ -32,7 +32,7 @@
   },
   "prebuilt": "prebuilt/manifest",
   "triplet": {
-    "abi": "b68da714",
+    "abi": "349d4a92",
     "signature": "c7dc4838",
     "impl": "d8bbe14c"
   }
