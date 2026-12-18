@@ -29,6 +29,54 @@
       "role": "kernel",
       "localFallback": "../kernel-linux",
       "releaseAssets": ["vmlinuz-linux"]
+    },
+    {
+      "id": "io.github.awesome-os.kernel-patches",
+      "repo": "awesome-os/kernel-patches",
+      "role": "kernel-patches",
+      "localFallback": "../kernel-patches"
+    },
+    {
+      "id": "io.github.awesome-os.cap-hw-detect",
+      "repo": "awesome-os/cap-hw-detect",
+      "role": "hw-detect",
+      "localFallback": "../cap-hw-detect"
+    },
+    {
+      "id": "io.github.awesome-os.cap-scheduler",
+      "repo": "awesome-os/cap-scheduler",
+      "role": "scheduler",
+      "localFallback": "../cap-scheduler"
+    },
+    {
+      "id": "io.github.awesome-os.cap-updater",
+      "repo": "awesome-os/cap-updater",
+      "role": "updater",
+      "localFallback": "../cap-updater"
+    },
+    {
+      "id": "io.github.awesome-os.cap-installer",
+      "repo": "awesome-os/cap-installer",
+      "role": "installer",
+      "localFallback": "../cap-installer"
+    },
+    {
+      "id": "io.github.awesome-os.cap-recovery",
+      "repo": "awesome-os/cap-recovery",
+      "role": "recovery",
+      "localFallback": "../cap-recovery"
+    },
+    {
+      "id": "io.github.awesome-os.edition-server",
+      "repo": "awesome-os/edition-server",
+      "role": "edition-server",
+      "localFallback": "../edition-server"
+    },
+    {
+      "id": "io.github.awesome-os.edition-handheld",
+      "repo": "awesome-os/edition-handheld",
+      "role": "edition-handheld",
+      "localFallback": "../edition-handheld"
     }
   ]
 }
