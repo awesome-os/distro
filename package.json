@@ -1,6 +1,6 @@
 {
   "name": "@awesome-os/distro",
-  "version": "0.0.0-tb68da714.c7dc4838.4ff4a281.0",
+  "version": "0.0.0-tb68da714.c7dc4838.d8bbe14c.0",
   "type": "module",
   "description": "Awesome-OS Bootable & Installable Linux-Kernel Distribution (OCI-CAS + UEFI Live ISO + cap.system.installer)",
   "exports": {
