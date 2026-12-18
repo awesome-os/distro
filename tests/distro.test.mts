@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { assembleDistroCas } from '../scripts/assemble-cas.mts';
+import { parsePpmP6, verifyBootFrame } from '../scripts/verify-qemu-frame.mts';
 import { createInstallerCapability, planAwesomeOsInstall } from '../installer/installer.mts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -53,4 +54,52 @@ test('cap.system.installer plans GPT ESP + A/B OCI-CAS root and refuses unconfir
 
   const prebuilt = readFileSync(join(root, 'prebuilt', 'manifest'), 'utf8');
   assert.match(prebuilt, /^abi=[a-f0-9]{8}$/m);
+});
+
+function buildPpmP6(width: number, height: number, fillRgb: [number, number, number]): Uint8Array {
+  const header = Buffer.from(`P6\n# Sunrise Mist test frame\n${width} ${height}\n255\n`, 'ascii');
+  const pixels = Buffer.alloc(width * height * 3);
+  for (let i = 0; i < pixels.length; i += 3) {
+    pixels[i] = fillRgb[0];
+    pixels[i + 1] = fillRgb[1];
+    pixels[i + 2] = fillRgb[2];
+  }
+  return Buffer.concat([header, pixels]);
+}
+
+test('parsePpmP6 and verifyBootFrame validate Sunrise Mist framebuffer and reject all-black frame', () => {
+  // Sunrise Mist warm tint (#f5ebe0 -> 245, 235, 224) at 640x400
+  const sunrisePpm = buildPpmP6(640, 400, [245, 235, 224]);
+  const parsedSunrise = parsePpmP6(sunrisePpm);
+  assert.equal(parsedSunrise.width, 640);
+  assert.equal(parsedSunrise.height, 400);
+  assert.equal(parsedSunrise.totalPixels, 256000);
+  assert.equal(parsedSunrise.nonBlackPixels, 256000);
+  assert.equal(parsedSunrise.nonBlackRatio, 1);
+  assert.deepEqual(parsedSunrise.avgRgb, { r: 245, g: 235, b: 224 });
+
+  const verifiedSunrise = verifyBootFrame(sunrisePpm);
+  assert.equal(verifiedSunrise.valid, true);
+  assert.equal(verifiedSunrise.width, 640);
+  assert.equal(verifiedSunrise.height, 400);
+  assert.equal(verifiedSunrise.nonBlackPixels, 256000);
+  assert.equal(verifiedSunrise.nonBlackRatio, 1);
+
+  // All-black framebuffer must fail verification
+  const blackPpm = buildPpmP6(640, 400, [0, 0, 0]);
+  const parsedBlack = parsePpmP6(blackPpm);
+  assert.equal(parsedBlack.width, 640);
+  assert.equal(parsedBlack.height, 400);
+  assert.equal(parsedBlack.nonBlackPixels, 0);
+  assert.equal(parsedBlack.nonBlackRatio, 0);
+  assert.deepEqual(parsedBlack.avgRgb, { r: 0, g: 0, b: 0 });
+
+  const verifiedBlack = verifyBootFrame(blackPpm);
+  assert.equal(verifiedBlack.valid, false);
+  assert.equal(verifiedBlack.nonBlackPixels, 0);
+
+  // Undersized framebuffer (< 320x200) must also fail verification
+  const tinyPpm = buildPpmP6(160, 120, [245, 235, 224]);
+  const verifiedTiny = verifyBootFrame(tinyPpm);
+  assert.equal(verifiedTiny.valid, false);
 });

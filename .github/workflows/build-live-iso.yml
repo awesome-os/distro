@@ -77,17 +77,49 @@ jobs:
       - name: Build Hybrid Bootable UEFI ISO (awesome-os-live.iso)
         run: node scripts/build-uefi-iso.mts
 
-      - name: QEMU OVMF UEFI Boot Smoke Test
+      - name: QEMU OVMF UEFI Visual Framebuffer Capture & Pixel Assertion
         run: |
           OVMF_CODE=$(ls /usr/share/OVMF/OVMF_CODE*.fd /usr/share/ovmf/OVMF.fd 2>/dev/null | head -n 1)
           echo "Booting awesome-os-live.iso under QEMU OVMF ($OVMF_CODE)..."
-          timeout 12s qemu-system-x86_64 \
-            -machine q35 -m 512M -nographic -no-reboot \
+          rm -f /tmp/qemu-mon.sock dist/boot-frame.ppm dist/qemu-boot.log
+          qemu-system-x86_64 \
+            -machine q35 -m 512M -display none -vga std -no-reboot \
+            -monitor unix:/tmp/qemu-mon.sock,server,nowait \
+            -serial file:dist/qemu-boot.log \
             -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
-            -cdrom dist/awesome-os-live.iso \
-            > dist/qemu-boot.log 2>&1 || true
+            -cdrom dist/awesome-os-live.iso &
+          QEMU_PID=$!
+          for i in $(seq 1 20); do
+            [ -S /tmp/qemu-mon.sock ] && break
+            sleep 0.25
+          done
+          sleep 8
+          node -e "
+            const net = require('net');
+            const sock = net.createConnection('/tmp/qemu-mon.sock', () => {
+              sock.write('screendump dist/boot-frame.ppm\n');
+              setTimeout(() => {
+                sock.write('quit\n');
+                sock.end();
+              }, 1500);
+            });
+            sock.on('error', (err) => { console.error(err); process.exit(1); });
+          "
+          wait "$QEMU_PID" 2>/dev/null || kill -9 "$QEMU_PID" 2>/dev/null || true
           head -n 40 dist/qemu-boot.log || true
+          ls -lh dist/boot-frame.ppm
+          node scripts/verify-qemu-frame.mts dist/boot-frame.ppm
           test -s dist/awesome-os-live.iso
+
+      - name: Upload QEMU OVMF Boot Framebuffer Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qemu-ovmf-boot-frame
+          path: |
+            dist/boot-frame.ppm
+            dist/qemu-boot.log
+          if-no-files-found: warn
 
       - name: Sync SemVer-Triplet Manifests & Verify Tests
         id: prebuilt
