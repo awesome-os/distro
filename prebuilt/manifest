@@ -1,0 +1,12 @@
+# Release OCI layers for awesome-os/distro (data-only, SHA-256 pinned)
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-t5a7ca5e8.c7dc4838.4ff4a281.0
+abi=5a7ca5e8
+signature=c7dc4838
+impl=4ff4a281
+version=0.0.0-t5a7ca5e8.c7dc4838.4ff4a281.0
+release=https://github.com/awesome-os/distro/releases/download/v0.0.0-t5a7ca5e8.c7dc4838.4ff4a281.0
+source_commit=0000000000000000000000000000000000000000
+win32_x86_64=41d1d3816c90ec76eeaead4e1da638c8ae0f033b6e9f76ecdcad5a74a92227f8
+linux_x86_64=41d1d3816c90ec76eeaead4e1da638c8ae0f033b6e9f76ecdcad5a74a92227f8
+linux_aarch64=41d1d3816c90ec76eeaead4e1da638c8ae0f033b6e9f76ecdcad5a74a92227f8
+darwin_arm64=41d1d3816c90ec76eeaead4e1da638c8ae0f033b6e9f76ecdcad5a74a92227f8

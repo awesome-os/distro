@@ -1,0 +1,16 @@
+{
+  "name": "@awesome-os/distro",
+  "version": "0.0.0-t5a7ca5e8.c7dc4838.4ff4a281.0",
+  "type": "module",
+  "description": "Awesome-OS Bootable & Installable Linux-Kernel Distribution (OCI-CAS + UEFI Live ISO + cap.system.installer)",
+  "exports": {
+    "./installer": "./installer/installer.mts"
+  },
+  "scripts": {
+    "test": "node --test tests/distro.test.mts",
+    "assemble": "node scripts/assemble-cas.mts",
+    "build:iso": "node scripts/build-uefi-iso.mts",
+    "build:prebuilt": "node scripts/build-prebuilt.mts --pack"
+  },
+  "license": "Apache-2.0"
+}

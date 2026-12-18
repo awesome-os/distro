@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.awesome-os.installer",
+  "name": "Awesome-OS System Installer",
+  "version": "0.0.0-t00000000.00000000.00000000.0",
+  "license": "Apache-2.0",
+  "author": "awesome-os",
+  "description": "Lease-gated Native Capability for partitioning target disks (GPT ESP + A/B OCI-CAS root), copying /cas/, installing BOOTX64.EFI + vmlinuz, and registering UEFI NVRAM boot entries.",
+  "kinds": ["service"],
+  "isolation": "section",
+  "osCaps": ["PROACTOR_NATIVE_IO", "PROCESS_JOB_TREE"],
+  "provides": [
+    "installer.listDisks",
+    "installer.planPartition",
+    "installer.install"
+  ],
+  "requires": [],
+  "entryPoints": {
+    "main": "installer.mts"
+  }
+}

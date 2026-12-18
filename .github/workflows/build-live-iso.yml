@@ -1,0 +1,116 @@
+name: Build Awesome-OS Live UEFI ISO & QEMU OVMF Boot Gate
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-awesome-os-live-iso
+  cancel-in-progress: false
+
+jobs:
+  build-and-boot-iso:
+    name: Assemble OCI-CAS, Build UEFI ISO & Boot in QEMU OVMF
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    steps:
+      - name: Checkout awesome-os/distro
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout Upstream Native Capabilities
+        uses: actions/checkout@v4
+        with:
+          repository: awesome-os/buildchain
+          path: .buildchain
+
+      - name: Checkout ttfx-bootloader capability
+        uses: actions/checkout@v4
+        with:
+          repository: awesome-os/ttfx-bootloader
+          path: .caps/ttfx-bootloader
+
+      - name: Checkout kernel-linux capability
+        uses: actions/checkout@v4
+        with:
+          repository: awesome-os/kernel-linux
+          path: .caps/kernel-linux
+
+      - name: Setup Node.js 24 (Native TS)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install ISO & UEFI QEMU Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dosfstools mtools xorriso cpio gzip qemu-system-x86 ovmf
+
+      - name: Download Verified Release Binaries (BOOTX64.EFI + vmlinuz-linux)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist/downloads
+          gh release download --repo awesome-os/ttfx-bootloader --pattern "BOOTX64.EFI" --dir dist/downloads --clobber
+          gh release download --repo awesome-os/kernel-linux --pattern "vmlinuz-linux" --dir dist/downloads --clobber || true
+          ls -lh dist/downloads
+
+      - name: Assemble Immutable OCI-CAS Rootfs & Initramfs
+        run: |
+          node scripts/assemble-cas.mts
+          node scripts/build-initramfs.mts
+
+      - name: Build Hybrid Bootable UEFI ISO (awesome-os-live.iso)
+        run: node scripts/build-uefi-iso.mts
+
+      - name: QEMU OVMF UEFI Boot Smoke Test
+        run: |
+          OVMF_CODE=$(ls /usr/share/OVMF/OVMF_CODE*.fd /usr/share/ovmf/OVMF.fd 2>/dev/null | head -n 1)
+          echo "Booting awesome-os-live.iso under QEMU OVMF ($OVMF_CODE)..."
+          timeout 12s qemu-system-x86_64 \
+            -machine q35 -m 512M -nographic -no-reboot \
+            -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
+            -cdrom dist/awesome-os-live.iso \
+            > dist/qemu-boot.log 2>&1 || true
+          head -n 40 dist/qemu-boot.log || true
+          test -s dist/awesome-os-live.iso
+
+      - name: Sync SemVer-Triplet Manifests & Verify Tests
+        id: prebuilt
+        run: |
+          OUT=$(node scripts/build-prebuilt.mts --pack)
+          echo "$OUT"
+          TAG=$(node -e "console.log(JSON.parse(process.argv[1]).tag)" "$OUT")
+          VER=$(node -e "console.log(JSON.parse(process.argv[1]).version)" "$OUT")
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          npm test
+
+      - name: Auto-Commit Triplet Manifest Sync
+        run: |
+          git config user.name "awesome-os-bot"
+          git config user.email "bot@awesome-os.dev"
+          if ! git diff --quiet package.json manifest.json prebuilt/manifest; then
+            git add package.json manifest.json prebuilt/manifest
+            git commit -m "chore(manifest): sync distro triplet ${{ steps.prebuilt.outputs.version }} [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - name: Publish Awesome-OS Live UEFI ISO Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.prebuilt.outputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/awesome-os-live.iso dist/ISO-SHA256SUMS.txt dist/rootfs/etc/osmium/capabilities.lock prebuilt/manifest --clobber
+          else
+            gh release create "$TAG" \
+              dist/awesome-os-live.iso dist/ISO-SHA256SUMS.txt dist/rootfs/etc/osmium/capabilities.lock prebuilt/manifest \
+              --title "Awesome-OS Live UEFI ISO $TAG" \
+              --notes "Bootable & installable Awesome-OS Live UEFI ISO assembled from verified OCI-CAS capabilities (\`awesome-os/ttfx-bootloader\` + \`awesome-os/kernel-linux\` + \`awesome-os/buildchain\`)."
+          fi

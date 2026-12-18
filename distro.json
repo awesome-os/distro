@@ -1,0 +1,34 @@
+{
+  "name": "Awesome-OS",
+  "codename": "Osmium Sunrise",
+  "arch": "x86_64",
+  "kernelProfile": "mainline",
+  "boot": {
+    "espSizeMiB": 512,
+    "rootLabel": "AWESOME_OS_ROOT",
+    "liveLabel": "AWESOME_OS_LIVE",
+    "abGenerations": true
+  },
+  "capabilities": [
+    {
+      "id": "io.github.awesome-os.buildchain",
+      "repo": "awesome-os/buildchain",
+      "role": "buildchain",
+      "localFallback": "../buildchain"
+    },
+    {
+      "id": "io.github.awesome-os.ttfx-bootloader",
+      "repo": "awesome-os/ttfx-bootloader",
+      "role": "bootloader",
+      "localFallback": "../ttfx-bootloader",
+      "releaseAssets": ["BOOTX64.EFI", "BOOTAA64.EFI"]
+    },
+    {
+      "id": "io.github.awesome-os.kernel-linux",
+      "repo": "awesome-os/kernel-linux",
+      "role": "kernel",
+      "localFallback": "../kernel-linux",
+      "releaseAssets": ["vmlinuz-linux"]
+    }
+  ]
+}
