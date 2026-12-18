@@ -67,6 +67,24 @@
       "localFallback": "../cap-recovery"
     },
     {
+      "id": "io.github.awesome-os.cap-skia",
+      "repo": "awesome-os/cap-skia",
+      "role": "graphics-skia",
+      "localFallback": "../cap-skia"
+    },
+    {
+      "id": "io.github.awesome-os.cap-dawn",
+      "repo": "awesome-os/cap-dawn",
+      "role": "gpu-dawn",
+      "localFallback": "../cap-dawn"
+    },
+    {
+      "id": "io.github.awesome-os.cap-chromium-content",
+      "repo": "awesome-os/cap-chromium-content",
+      "role": "web-engine-content",
+      "localFallback": "../cap-chromium-content"
+    },
+    {
       "id": "io.github.awesome-os.edition-server",
       "repo": "awesome-os/edition-server",
       "role": "edition-server",
