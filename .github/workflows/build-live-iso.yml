@@ -23,28 +23,37 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Checkout Upstream Native Capabilities
+      - name: Checkout awesome-os/buildchain
         uses: actions/checkout@v4
         with:
           repository: awesome-os/buildchain
           path: .buildchain
 
-      - name: Checkout ttfx-bootloader capability
-        uses: actions/checkout@v4
-        with:
-          repository: awesome-os/ttfx-bootloader
-          path: .caps/ttfx-bootloader
-
-      - name: Checkout kernel-linux capability
-        uses: actions/checkout@v4
-        with:
-          repository: awesome-os/kernel-linux
-          path: .caps/kernel-linux
-
       - name: Setup Node.js 24 (Native TS)
         uses: actions/setup-node@v4
         with:
           node-version: "24"
+
+      - name: Hydrate All Declared Distro Capabilities from distro.json
+        run: |
+          mkdir -p .caps
+          node -e "
+            const fs = require('fs');
+            const { execFileSync } = require('child_process');
+            const distro = JSON.parse(fs.readFileSync('distro.json', 'utf8'));
+            for (const cap of distro.capabilities) {
+              const slug = cap.repo.split('/')[1];
+              const dest = '.caps/' + slug;
+              if (slug === 'buildchain' && fs.existsSync('.buildchain/manifest.json')) {
+                fs.cpSync('.buildchain', dest, { recursive: true });
+                continue;
+              }
+              if (!fs.existsSync(dest)) {
+                console.log('Cloning https://github.com/' + cap.repo + '.git -> ' + dest);
+                execFileSync('git', ['clone', '--depth', '1', 'https://github.com/' + cap.repo + '.git', dest], { stdio: 'inherit' });
+              }
+            }
+          "
 
       - name: Install ISO & UEFI QEMU Toolchain
         run: |
