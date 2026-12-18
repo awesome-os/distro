@@ -10,7 +10,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -158,7 +158,7 @@ export function assembleDistroCas(rootDir = root) {
   return { rootfsDir, lockfile };
 }
 
-if (import.meta.url === `file:///${process.argv[1]?.replace(/\\/g, '/')}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const { rootfsDir, lockfile } = assembleDistroCas();
   console.log(JSON.stringify({ ok: true, rootfsDir, capabilityCount: lockfile.capabilities.length, capabilities: lockfile.capabilities.map((c) => `${c.id}@${c.version}`) }, null, 2));
 }
