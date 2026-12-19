@@ -1,13 +1,12 @@
 # Release OCI layers for awesome-os/distro (data-only, SHA-256 pinned)
-# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-t349d4a92.c7dc4838.d8bbe14c.0
-abi=349d4a92
-signature=c7dc4838
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-t015a690a.c97e3a2d.d8bbe14c.0
+abi=015a690a
+signature=c97e3a2d
 impl=d8bbe14c
-version=0.0.0-t349d4a92.c7dc4838.d8bbe14c.0
-release=https://github.com/awesome-os/distro/releases/download/v0.0.0-t349d4a92.c7dc4838.d8bbe14c.0
-source_commit=7b52017b9690ba846b2f30e2907b0c7210dce29f
-iso_x86_64=657bc95df341f3706a24009802a35271e2d9e680869e63e317f505b007ec39f2
-win32_x86_64=66af1af20a901482c1e239c52bcae1e9419629fe798650892e95ca86a77d1b26
-linux_x86_64=66af1af20a901482c1e239c52bcae1e9419629fe798650892e95ca86a77d1b26
-linux_aarch64=66af1af20a901482c1e239c52bcae1e9419629fe798650892e95ca86a77d1b26
-darwin_arm64=66af1af20a901482c1e239c52bcae1e9419629fe798650892e95ca86a77d1b26
+version=0.0.0-t015a690a.c97e3a2d.d8bbe14c.0
+release=https://github.com/awesome-os/distro/releases/download/v0.0.0-t015a690a.c97e3a2d.d8bbe14c.0
+source_commit=c5e0e23a560ea1a0f03958033578f3f798c8e259
+win32_x86_64=dec7190a5f4197863e1dbf16fe4887848cc3ac98695069ddc6cbc1120096795d
+linux_x86_64=dec7190a5f4197863e1dbf16fe4887848cc3ac98695069ddc6cbc1120096795d
+linux_aarch64=dec7190a5f4197863e1dbf16fe4887848cc3ac98695069ddc6cbc1120096795d
+darwin_arm64=dec7190a5f4197863e1dbf16fe4887848cc3ac98695069ddc6cbc1120096795d

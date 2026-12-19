@@ -85,6 +85,30 @@
       "localFallback": "../cap-chromium-content"
     },
     {
+      "id": "io.github.awesome-os.cap-wm",
+      "repo": "awesome-os/cap-wm",
+      "role": "window-manager",
+      "localFallback": "../cap-wm"
+    },
+    {
+      "id": "io.github.awesome-os.cap-desktop",
+      "repo": "awesome-os/cap-desktop",
+      "role": "desktop-shell",
+      "localFallback": "../cap-desktop"
+    },
+    {
+      "id": "io.github.awesome-os.edition-desktop",
+      "repo": "awesome-os/edition-desktop",
+      "role": "edition-desktop",
+      "localFallback": "../edition-desktop"
+    },
+    {
+      "id": "io.github.awesome-os.edition-forensic-lab",
+      "repo": "awesome-os/edition-forensic-lab",
+      "role": "edition-forensic-lab",
+      "localFallback": "../edition-forensic-lab"
+    },
+    {
       "id": "io.github.awesome-os.edition-server",
       "repo": "awesome-os/edition-server",
       "role": "edition-server",

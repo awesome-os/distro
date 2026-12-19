@@ -15,6 +15,17 @@ test('assembleDistroCas ingests all capabilities into OCI-CAS and generates capa
   assert.ok(lockfile.capabilities.length >= 3);
   assert.ok(lockfile.capabilities.some((c) => c.id === 'io.github.awesome-os.ttfx-bootloader'));
   assert.ok(lockfile.capabilities.some((c) => c.id === 'io.github.awesome-os.kernel-linux'));
+  assert.ok(lockfile.capabilities.some((c) => c.id === 'io.github.awesome-os.cap-wm'));
+  assert.ok(lockfile.capabilities.some((c) => c.id === 'io.github.awesome-os.cap-desktop'));
+  assert.ok(lockfile.capabilities.some((c) => c.id === 'io.github.awesome-os.edition-desktop'));
+  assert.ok(lockfile.capabilities.some((c) => c.id === 'io.github.awesome-os.edition-forensic-lab'));
+  const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8')) as {
+    requires: string[];
+  };
+  assert.ok(manifest.requires.includes('io.github.awesome-os.cap-wm'));
+  assert.ok(manifest.requires.includes('io.github.awesome-os.cap-desktop'));
+  assert.ok(manifest.requires.includes('io.github.awesome-os.edition-desktop'));
+  assert.ok(manifest.requires.includes('io.github.awesome-os.edition-forensic-lab'));
   assert.ok(existsSync(join(rootfsDir, 'etc', 'osmium', 'capabilities.lock')));
   assert.ok(existsSync(join(rootfsDir, 'cas', 'manifests', 'io.github.awesome-os.ttfx-bootloader.json')));
 });
